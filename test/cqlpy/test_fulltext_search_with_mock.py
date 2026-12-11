@@ -351,8 +351,8 @@ def test_fts_restrictions_are_sent(cql, filter_table, vector_store_mock, indexed
             {"restrictions": restrictions, "allow_filtering": False}, where
 
 
-def test_fts_no_restrictions_send_no_filter(cql, filter_table, vector_store_mock, indexed_column):
-    """A BM25 query with no other restrictions sends no filter, unless it allows filtering."""
+def test_fts_no_restrictions_send_filter_only_with_allow_filtering(cql, filter_table, vector_store_mock, indexed_column):
+    """A BM25 query with no other restrictions sends a filter only when it allows filtering."""
     table = filter_table
     assert bm25_filter(cql, table, vector_store_mock, "", column=indexed_column) is None
     assert bm25_filter(cql, table, vector_store_mock, "", " ALLOW FILTERING", column=indexed_column) == {"restrictions": [], "allow_filtering": True}
